@@ -1,0 +1,57 @@
+<view class="page admin-page">
+  <view class="admin-title">上传 Lesson</view>
+
+  <view class="form-panel">
+    <view class="field">
+      <text>标题</text>
+      <input value="{{form.title}}" data-field="title" bindinput="onFieldInput" placeholder="例如：Sprint Review" />
+    </view>
+
+    <view class="field two-cols">
+      <view>
+        <text>难度</text>
+        <picker range="{{difficulties}}" value="{{difficultyIndex}}" bindchange="onDifficultyChange">
+          <view class="picker-value">{{form.difficulty}}</view>
+        </picker>
+      </view>
+      <view>
+        <text>来源</text>
+        <picker range="{{sourceTypes}}" value="{{sourceTypeIndex}}" bindchange="onSourceTypeChange">
+          <view class="picker-value">{{form.sourceType}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="field">
+      <text>时长秒数</text>
+      <input type="number" value="{{form.durationSec}}" data-field="durationSec" bindinput="onFieldInput" placeholder="180" />
+    </view>
+
+    <view class="field">
+      <text>音频 URL</text>
+      <input value="{{form.audioUrl}}" data-field="audioUrl" bindinput="onFieldInput" placeholder="https://..." />
+    </view>
+
+    <view class="field">
+      <text>云存储文件 ID</text>
+      <input value="{{form.audioCloudFileId}}" data-field="audioCloudFileId" bindinput="onFieldInput" placeholder="cloud://..." />
+    </view>
+
+    <view class="field">
+      <text>英文 Transcript</text>
+      <textarea value="{{form.transcript}}" data-field="transcript" bindinput="onFieldInput" auto-height maxlength="-1" />
+    </view>
+
+    <view class="field">
+      <text>中文解释</text>
+      <textarea value="{{form.translation}}" data-field="translation" bindinput="onFieldInput" auto-height maxlength="-1" />
+    </view>
+
+    <view class="field">
+      <text>句子时间轴 JSON</text>
+      <textarea value="{{form.segments}}" data-field="segments" bindinput="onFieldInput" auto-height maxlength="-1" placeholder='[{"startMs":0,"endMs":3000,"en":"...","zh":"..."}]' />
+    </view>
+  </view>
+
+  <button class="primary-btn submit-btn" loading="{{submitting}}" bindtap="submitLesson">上传并学习</button>
+</view>

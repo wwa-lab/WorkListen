@@ -1,0 +1,64 @@
+.admin-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28rpx;
+}
+
+.admin-title {
+  color: #17201a;
+  font-size: 42rpx;
+  font-weight: 800;
+}
+
+.form-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 26rpx;
+  padding: 28rpx;
+  border: 1rpx solid #dfe7df;
+  border-radius: 8rpx;
+  background: #fff;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.field text {
+  color: #4f5e55;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.field input,
+.field textarea,
+.picker-value {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 76rpx;
+  padding: 18rpx 20rpx;
+  border: 1rpx solid #dbe5dc;
+  border-radius: 8rpx;
+  background: #f9fbf8;
+  color: #17201a;
+  font-size: 28rpx;
+}
+
+.field textarea {
+  min-height: 150rpx;
+  line-height: 1.45;
+}
+
+.two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18rpx;
+}
+
+.submit-btn {
+  width: 100%;
+  margin: 0;
+  line-height: 88rpx;
+}

@@ -1,0 +1,25 @@
+<view class="page index-page">
+  <view class="topbar">
+    <view>
+      <text class="eyebrow">今日精听</text>
+      <view class="title">10 分钟完成一篇职场英文</view>
+    </view>
+    <button class="admin-link" bindtap="openAdmin">管理</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="status">加载中...</view>
+  <view wx:elif="{{error}}" class="status error">{{error}}</view>
+
+  <view wx:elif="{{lesson}}" class="today-panel">
+    <view class="lesson-meta">
+      <text class="pill">{{lesson.difficulty}}</text>
+      <text class="meta-text">{{lesson.durationText}}</text>
+      <text class="meta-text">{{lesson.sourceText}}</text>
+    </view>
+    <view class="lesson-title">{{lesson.title}}</view>
+    <view class="lesson-desc">
+      先泛听，再逐句精听，最后复盘没听懂的句子和收藏表达。
+    </view>
+    <button class="primary-btn start-btn" bindtap="startToday">开始今日精听</button>
+  </view>
+</view>

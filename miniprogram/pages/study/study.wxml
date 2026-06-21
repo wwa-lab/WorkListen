@@ -1,0 +1,67 @@
+<view class="page study-page">
+  <view wx:if="{{loading}}" class="status">加载中...</view>
+
+  <block wx:elif="{{lesson}}">
+    <view class="study-header">
+      <view>
+        <text class="pill">{{lesson.difficulty}}</text>
+        <view class="study-title">{{lesson.title}}</view>
+      </view>
+      <view class="completion">{{completionRate}}%</view>
+    </view>
+
+    <view wx:if="{{audioError}}" class="audio-warning">{{audioError}}</view>
+
+    <view class="timer-row">
+      <text>{{currentTimeText}}</text>
+      <text>{{durationText}}</text>
+    </view>
+
+    <block wx:if="{{isExtensiveMode}}">
+      <view class="listen-panel">
+        <view class="mode-title">泛听</view>
+        <view class="mode-copy">先完整听一遍，不显示 transcript。</view>
+        <button class="primary-btn audio-btn" bindtap="togglePlay">{{isPlaying ? '暂停' : '播放'}}</button>
+        <button class="secondary-btn done-btn" bindtap="completeExtensiveListening">完成泛听</button>
+      </view>
+    </block>
+
+    <block wx:elif="{{isIntensiveMode}}">
+      <view class="segment-panel">
+        <view class="segment-count">第 {{currentIndex + 1}} / {{segments.length}} 句</view>
+        <view class="english">{{currentSegment.en}}</view>
+        <view wx:if="{{showZh}}" class="translation">{{currentSegment.zh}}</view>
+      </view>
+
+      <view class="control-grid">
+        <button class="secondary-btn" bindtap="previousSegment">上一句</button>
+        <button class="primary-btn" bindtap="playCurrentSegment">{{isPlaying ? '重播本句' : '播放本句'}}</button>
+        <button class="secondary-btn" bindtap="nextSegment">下一句</button>
+      </view>
+
+      <view class="toggle-row">
+        <button class="{{loopSegment ? 'primary-btn' : 'secondary-btn'}} small-btn" bindtap="toggleLoop">单句循环</button>
+        <button class="secondary-btn small-btn" bindtap="toggleTranslation">{{showZh ? '隐藏中文' : '显示中文'}}</button>
+        <button class="secondary-btn small-btn" bindtap="toggleUnclear">没听懂</button>
+      </view>
+
+      <view class="collect-panel">
+        <view class="input-row">
+          <input value="{{wordInput}}" bindinput="onWordInput" placeholder="收藏单词" />
+          <button class="secondary-btn mini-btn" bindtap="collectWord">收藏</button>
+        </view>
+        <view class="input-row">
+          <input value="{{expressionInput}}" bindinput="onExpressionInput" placeholder="收藏表达" />
+          <button class="secondary-btn mini-btn" bindtap="collectExpression">收藏</button>
+        </view>
+      </view>
+
+      <view class="shadowing-panel">
+        <button wx:if="{{!recording}}" class="secondary-btn" bindtap="startRecord">开始跟读</button>
+        <button wx:else class="primary-btn" loading="{{savingRecording}}" bindtap="stopRecord">保存录音</button>
+      </view>
+
+      <button class="primary-btn finish-btn" bindtap="finishLesson">完成并复盘</button>
+    </block>
+  </block>
+</view>

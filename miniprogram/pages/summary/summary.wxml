@@ -1,0 +1,53 @@
+<view class="page summary-page">
+  <view wx:if="{{loading}}" class="status">加载中...</view>
+  <view wx:elif="{{error}}" class="status error">{{error}}</view>
+
+  <block wx:elif="{{summary}}">
+    <view class="summary-title">今日复盘</view>
+    <view class="lesson-title">{{summary.lessonTitle}}</view>
+
+    <view class="stat-grid">
+      <view class="stat-cell">
+        <view class="stat-value">{{summary.listeningMinutes}}</view>
+        <view class="stat-label">听力分钟</view>
+      </view>
+      <view class="stat-cell">
+        <view class="stat-value">{{summary.completionRate}}%</view>
+        <view class="stat-label">完成度</view>
+      </view>
+      <view class="stat-cell">
+        <view class="stat-value">{{summary.shadowingCount}}</view>
+        <view class="stat-label">跟读录音</view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">没听懂的句子</view>
+      <view wx:if="{{!summary.unclearSegments.length}}" class="empty">今天没有标记。</view>
+      <view wx:for="{{summary.unclearSegments}}" wx:key="id" class="list-item">
+        <view class="item-en">{{item.en}}</view>
+        <view class="item-zh">{{item.zh}}</view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">生词</view>
+      <view wx:if="{{!summary.words.length}}" class="empty">暂无生词。</view>
+      <view class="tag-row">
+        <text wx:for="{{summary.words}}" wx:key="id" class="review-tag">{{item.text}}</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">收藏表达</view>
+      <view wx:if="{{!summary.expressions.length}}" class="empty">暂无表达。</view>
+      <view class="tag-row">
+        <text wx:for="{{summary.expressions}}" wx:key="id" class="review-tag">{{item.text}}</text>
+      </view>
+    </view>
+
+    <button class="primary-btn home-btn" bindtap="backHome">回到今日精听</button>
+  </block>
+
+  <view wx:else class="status">暂无复盘</view>
+</view>
